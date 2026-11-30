@@ -8,7 +8,14 @@
 
 ## 待办
 
-- [ ] **Codex · 最终重编**：合入补充材料 “Archive paths” 新增的说明句（归档报告为中文，文中数值均已用英文写在正文和 S1 中），重编补充文章 PDF 与投稿包并更新哈希。这是投稿前最后一次重编
+- [ ] **Codex · 归档报告改为英文并发新版**（作者决定，2026-11-30）：补充材料链接的 7 份报告（`NATIVE_REVIEW`、`AIC_REPLICATION`、`OFFICIAL_INFERENCE`、`ARCHITECTURE`、`NATIVE_APERTURE`、`RUN_PROVENANCE`、`LATENT_ALIGNMENT`）目前是中文，请在公开仓库 `liangdagongjue-code/mengwei` 中译成英文：
+  1. 英文版放在原路径（链接的文件名不变），中文原文移到 `docs/zh/` 保留；
+  2. 忠实翻译，不增删内容；数字、哈希、提交号、文件名、命令一律原样保留，并用脚本比对译文和原文的数字与哈希序列是否一致；
+  3. 报告里引用的其它中文文档，如果 Supplemental Article S1 也引用了，就一并翻译；
+  4. 发布新 release（如 `v1.0.1`），由 Zenodo 自动生成新版本 DOI；
+  5. 更新稿件：`\archivedreport` 的提交号、补充材料里的 Zenodo 归档目录名、正文 Data Availability 与参考文献中的版本 DOI；
+  6. 重编投稿包并更新哈希。这是投稿前最后一次重编。
+  （Claude 原先加的“报告为中文”说明句已按作者意见撤回。）
 
 - [x] **Codex · 补充材料里的仓库路径**：核验 Zenodo 软件归档根目录和七份公开报告的固定链接，删去两处工作仓库决策记录引用，注明运行旁车文件保存在实验服务器。已将 PR #61 的两处正文修改编入新版。
 
@@ -129,6 +136,9 @@
 ---
 
 ## 工作记录
+
+### 2026-11-30 · Claude · claude/english-reports
+- **按作者意见**：撤回补充材料中“报告为中文”的说明句，改由 Codex 把 7 份归档报告译成英文并发布新版归档。
 
 ### 2026-11-30 · Claude · claude/chinese-reports-note
 - **审查并合并 PR #62**（补充材料改用公开归档链接）。7 份归档报告都是中文，在 “Archive paths” 一段加一句说明。

@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-*PeerJ Computer Science* 稿件结构与分段摘要已审。三位作者署名及学校级单位已确认。MIT 复现代码已注册版本 DOI，正文已写入归档链接并重编。八个机器可读评审补件已备。Table S2 和效应 CSV 已核对，待 Claude 审查和绘制 Figure S1，再由 Gemini 修订正文可读性。已按作者确认写入无基金、无利益冲突、三人贡献和 GPT-6 致谢。投稿前仍待确认译文核对责任、历史 AI 版本及署名要求，并上传评审附件。真实破损实验仍待供体出处映射和掩码授权。[投稿交接](paper/SUBMISSION_PEERJ_CS.md) · [LaTeX 复现说明](paper/peerj-cs/README.md)
+*PeerJ Computer Science* 稿件结构与分段摘要已审。三位作者署名及学校级单位已确认。MIT 复现代码已注册版本 DOI，正文已写入归档链接并重编。八个机器可读评审补件已备。Table S2 已补齐 A–I，Figure S1 已用最终 CSV 重绘并编入补充文章。待 Gemini 修订正文可读性，再由 Codex 核对删减出处、数字密度并重编。已按作者确认写入无基金、无利益冲突、三人贡献和 GPT-6 致谢。投稿前仍待确认译文核对责任、历史 AI 版本及署名要求，并上传评审附件。真实破损实验仍待供体出处映射和掩码授权。[投稿交接](paper/SUBMISSION_PEERJ_CS.md) · [LaTeX 复现说明](paper/peerj-cs/README.md)
 
 ## 待办
 
@@ -14,9 +14,9 @@
 
 - [x] **Claude · Figure S1 森林图**：`docs/paper/figures/src/figS1/`，只读 CSV 的 29 行 MAE，A–F 组各用独立横轴，灰带标 ±0.01 阈值，区间整体在带外画实心蓝点；图注见该目录 README。[预览](paper/figures/previews/figure-S1-forest.png)
 
-- [ ] **Codex · Figure S1 入补充材料**：在服务器用 FigGenie 字体运行 `make_figS1.py`，把 `fig.pdf` 作为 Figure S1 放在 Supplemental Article S1 的 Table S2 之后（图注照 README），`fig.png` 作为独立图件；重编并更新清单哈希
+- [x] **Codex · Figure S1 入补充材料**：在服务器用 FigGenie Arimo 字体重绘 34 项配对 MAE 效应，已编入 Table S2 之后并导出独立 Figure S1 PNG。新版审查包已核验。[图件说明](paper/figures/src/figS1/README.md)
 
-- [ ] **Codex · Table S2 补 G–I 组**：PR #53 审查列出的 31 个只在正文中的数（§4.2 次要指标与四模型均值、§4.4 重放 LPIPS、§4.5 画材组间差），补进 Table S2 或表 3、表 5 的次要列，同步 CSV；补齐后 Gemini 再删这些段落的数，Figure S1 随 CSV 重跑
+- [x] **Codex · Table S2 补 G–I 组**：对齐、重放、画材对照新增 10 项比较、30 行指标。脚本确认 PR #53 审查指出的 31 个四位小数均已有可读表格承接。
 
 - [ ] **Gemini · 正文减数字（可读性）**（Table S2 合并后）：按已定稿的 [可读性任务书](paper/READABILITY_PASS.md) 修订 `peerj-cs/manuscript.tex`：减数字、拆长句、给实验起短名、加过渡句、§5.3 拆成条目；分支 `gemini/peerj-readability`
 
@@ -119,6 +119,11 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · Codex · 补齐 Table S2 并归档 Figure S1
+- 复核冻结评分和原报告，补 G–I 组与 CSV。CMA 的三项共同队列区间按既有作品 bootstrap 补算并注明。AIC 的画材对照是 −0.0228。
+- 在服务器按更新的 CSV 绘制 34 项配对 MAE 效应。独立画材组间对照保留在表里。Figure S1 横向双栏编入补充文章，独立 PNG 同步供投稿。
+- 核验四位小数覆盖、嵌入字体、PDF 与归档哈希。新版在数据盘 `paper/peerj-cs-submission/figure-s1-20261129/`。Gemini 完成正文修订后再逐项核对取舍。
 
 ### 2026-11-26 · Claude · claude/figure-s1
 - **审查并合并 PR #53**（Table S2 与效应 CSV）：29 行 MAE 与正文逐一对上。脚本比对发现 Results 还有 31 个四位小数不在任何可读表里，已登记给 Codex。

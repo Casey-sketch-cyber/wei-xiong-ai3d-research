@@ -7,7 +7,7 @@
 \setlength{\LTleft}{0pt}
 \setlength{\LTright}{0pt}
 \setlength{\LTcapwidth}{\linewidth}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{47mm}>{\centering\arraybackslash}p{8mm}*{6}{>{\raggedright\arraybackslash}p{29.2mm}}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{47mm}>{\centering\arraybackslash}p{10mm}*{6}{>{\raggedright\arraybackslash}p{29.2mm}}@{}}
 \caption{Sensitivity Checks and Pilot Comparisons}\label{table:s2}\\
 \toprule
 \textbf{Comparison and reference} & \(n\) & \textbf{Masked MAE} & \textbf{Local LPIPS} & \textbf{Local DISTS} & \textbf{Pixel \(\Delta E_{00}\)} & \textbf{Mean Lab \(\Delta E_{00}\)} & \textbf{Luminance bias} \\
@@ -286,11 +286,111 @@
   & \(+8.9511\)\newline {\footnotesize \([5.9493,\,12.0419]\)}\newline {\footnotesize \(24.6131 \to 33.5642\)}
   & \(+14.7548\)\newline {\footnotesize \([11.5680,\,17.9936]\)}\newline {\footnotesize \(18.2407 \to 32.9954\)}
   & \textemdash{} \\
+\midrule
+\multicolumn{8}{@{}l@{}}{\textbf{G. Full-cohort alignment and exact common-cohort alignment}} \\*
+\textbf{CMA exact common cohort}\newline PowerPaint v1, shared expanded mask\newline {\footnotesize Ref. PowerPaint v1, original input mask}
+  & 40
+  & \(-0.0471\)\newline {\footnotesize \([-0.0589,\,-0.0360]\)}\newline {\footnotesize \(0.1055 \to 0.0583\)}
+  & \(-0.0425\)\newline {\footnotesize \([-0.0593,\,-0.0248]\)}\newline {\footnotesize \(0.2139 \to 0.1714\)}
+  & \(-0.0220\)\newline {\footnotesize \([-0.0340,\,-0.0096]\)}\newline {\footnotesize \(0.1650 \to 0.1430\)}
+  & \(-4.7786\)\newline {\footnotesize \([-5.8002,\,-3.8261]\)}\newline {\footnotesize \(11.0931 \to 6.3145\)}
+  & \(-4.9963\)\newline {\footnotesize \([-6.0864,\,-3.9571]\)}\newline {\footnotesize \(8.5506 \to 3.5543\)}
+  & \textemdash{} \\
+\addlinespace[4pt]
+\textbf{CMA main cohort}\newline SDXL, shared expanded mask\newline {\footnotesize Ref. SDXL, original input mask}
+  & 60
+  & \(+0.0008\)\newline {\footnotesize \([-0.0081,\,0.0101]\)}\newline {\footnotesize \(0.3007 \to 0.3015\)}
+  & \(+0.0035\)\newline {\footnotesize \([-0.0030,\,0.0101]\)}\newline {\footnotesize \(0.4885 \to 0.4920\)}
+  & \(+0.0074\)\newline {\footnotesize \([0.0041,\,0.0107]\)}\newline {\footnotesize \(0.3365 \to 0.3438\)}
+  & \(+0.0889\)\newline {\footnotesize \([-0.9315,\,1.1786]\)}\newline {\footnotesize \(31.2788 \to 31.3677\)}
+  & \(-0.3409\)\newline {\footnotesize \([-1.3855,\,0.7605]\)}\newline {\footnotesize \(30.3659 \to 30.0251\)}
+  & \textemdash{} \\
+\addlinespace[4pt]
+\textbf{CMA exact common cohort}\newline LaMa, shared expanded mask\newline {\footnotesize Ref. LaMa, original input mask}
+  & 40
+  & \(+0.0039\)\newline {\footnotesize \([0.0032,\,0.0046]\)}\newline {\footnotesize \(0.0274 \to 0.0313\)}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{} \\
+\addlinespace[4pt]
+\textbf{CMA exact common cohort}\newline MAT, shared expanded mask\newline {\footnotesize Ref. MAT, original input mask}
+  & 40
+  & \(+0.0053\)\newline {\footnotesize \([0.0044,\,0.0062]\)}\newline {\footnotesize \(0.0284 \to 0.0337\)}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{} \\
+\addlinespace[4pt]
+\textbf{CMA exact common cohort}\newline SDXL, shared expanded mask\newline {\footnotesize Ref. SDXL, original input mask}
+  & 40
+  & \(+0.0028\)\newline {\footnotesize \([-0.0079,\,0.0139]\)}\newline {\footnotesize \(0.3087 \to 0.3115\)}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{} \\
+\midrule
+\multicolumn{8}{@{}l@{}}{\textbf{H. PowerPaint v1 safety denominators}} \\*
+\textbf{CMA}\newline PowerPaint v1, safety on\newline {\footnotesize Ref. LaMa on the same cases}
+  & 41
+  & \(+0.0266\)\newline {\footnotesize \([0.0203,\,0.0337]\)}\newline {\footnotesize \(0.0315 \to 0.0581\)}
+  & \(+0.1053\)\newline {\footnotesize \([0.0800,\,0.1333]\)}\newline {\footnotesize \(0.0643 \to 0.1696\)}
+  & \(+0.0926\)\newline {\footnotesize \([0.0683,\,0.1189]\)}\newline {\footnotesize \(0.0491 \to 0.1417\)}
+  & \(+2.5475\)\newline {\footnotesize \([2.0313,\,3.1034]\)}\newline {\footnotesize \(3.7305 \to 6.2781\)}
+  & \(+2.7083\)\newline {\footnotesize \([2.1288,\,3.3243]\)}\newline {\footnotesize \(0.7947 \to 3.5030\)}
+  & \textemdash{} \\
+\addlinespace[4pt]
+\textbf{CMA}\newline PowerPaint v1, safety-off replay\newline {\footnotesize Ref. LaMa on the same cases}
+  & 19
+  & \(+0.0369\)\newline {\footnotesize \([0.0190,\,0.0583]\)}\newline {\footnotesize \(0.0345 \to 0.0714\)}
+  & \(+0.1263\)\newline {\footnotesize \([0.0714,\,0.1898]\)}\newline {\footnotesize \(0.0688 \to 0.1951\)}
+  & \(+0.1144\)\newline {\footnotesize \([0.0670,\,0.1671]\)}\newline {\footnotesize \(0.0410 \to 0.1554\)}
+  & \(+3.8272\)\newline {\footnotesize \([2.2158,\,5.7387]\)}\newline {\footnotesize \(3.8580 \to 7.6853\)}
+  & \(+3.7779\)\newline {\footnotesize \([2.2954,\,5.4897]\)}\newline {\footnotesize \(0.7633 \to 4.5412\)}
+  & \textemdash{} \\
+\addlinespace[4pt]
+\textbf{CMA}\newline PowerPaint v1, mixed safety-on and replay\newline {\footnotesize Ref. LaMa on the same cases}
+  & 60
+  & \(+0.0279\)\newline {\footnotesize \([0.0211,\,0.0357]\)}\newline {\footnotesize \(0.0325 \to 0.0604\)}
+  & \(+0.1032\)\newline {\footnotesize \([0.0820,\,0.1257]\)}\newline {\footnotesize \(0.0662 \to 0.1694\)}
+  & \(+0.0935\)\newline {\footnotesize \([0.0728,\,0.1154]\)}\newline {\footnotesize \(0.0474 \to 0.1409\)}
+  & \(+2.7589\)\newline {\footnotesize \([2.1771,\,3.4327]\)}\newline {\footnotesize \(3.7760 \to 6.5349\)}
+  & \(+2.9356\)\newline {\footnotesize \([2.3492,\,3.5867]\)}\newline {\footnotesize \(0.7676 \to 3.7032\)}
+  & \textemdash{} \\
+\midrule
+\multicolumn{8}{@{}l@{}}{\textbf{I. Between-medium contrast of SDXL--LaMa gaps}} \\*
+\textbf{CMA}\newline SDXL minus LaMa MAE gap, watercolor on paper\newline {\footnotesize Ref. SDXL minus LaMa MAE gap, oil on canvas}
+  & \(15+15\)
+  & \(-0.1303\)\newline {\footnotesize \([-0.2562,\,-0.0039]\)}\newline {\footnotesize \(0.3378 \to 0.2076\)}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{} \\
+\addlinespace[4pt]
+\textbf{AIC}\newline SDXL minus LaMa MAE gap, watercolor on paper\newline {\footnotesize Ref. SDXL minus LaMa MAE gap, oil on canvas}
+  & \(15+15\)
+  & \(-0.0228\)\newline {\footnotesize \([-0.1303,\,0.0877]\)}\newline {\footnotesize \(0.2286 \to 0.2059\)}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{}
+  & \textemdash{} \\
 \end{longtable}
-\noindent\textit{Reading the table.} The sample size \(n\) counts paired works. Each metric column gives the tested configuration minus its explicit reference, then an unadjusted 95\% percentile bootstrap interval over works (10,000 resamples). Where shown, the third line gives the reference and tested means in that order. Means and estimates are independently rounded. MAE uses normalized RGB in the original scoring mask. LPIPS and DISTS are local. The two CIEDE2000 endpoints quantify pixel-pair and mean-Lab color differences. Signed luminance bias is the output-minus-target Rec.\ 709 sRGB luminance in the original mask (0 is neutral).
+\noindent\textit{Reading the table.} The sample size \(n\) counts paired works in A--H and independent group sizes in I. Each metric column gives the tested configuration minus its explicit reference, then an unadjusted 95\% percentile bootstrap interval over works (10,000 resamples). Where shown, the third line gives the reference and tested means in that order. Means and estimates are independently rounded. MAE uses normalized RGB in the original scoring mask. LPIPS and DISTS are local. The two CIEDE2000 endpoints quantify pixel-pair and mean-Lab color differences. Signed luminance bias is the output-minus-target Rec.\ 709 sRGB luminance in the original mask (0 is neutral).
 
 \smallskip\noindent\textit{Panels A--C.} In the separate four-model complete cohorts, the original-input LaMa and MAT MAEs were 0.0276 and 0.0285 in CMA (41 works), and 0.0325 and 0.0334 in AIC (54 works). Panel B excludes \emph{The Trinity} in CMA and the card-mounted watercolor \texttt{aic-114337} in AIC. AIC exclusion intervals and CMA secondary exclusion intervals were calculated from the frozen scores. In panel C the compact 5\% center masks had 7.19\% under-coverage before expansion. SDXL averages four matched seeds (2026--2029) within work and LaMa uses seed 2026.
 
 \smallskip\noindent\textit{Panels D--F.} Panel D varies prefill at the model-card settings (strength 0.99, CFG 8.0, 20 requested steps, 512 pixels, seed 2026). The 5\% contiguous-loss row is the largest MAE reduction of the six native-pilot conditions. Panel E combines these settings and ring prefill at full CMA scale. The SDXL main setup instead uses strength 1.0, CFG 7.5, and 25 steps. Panel F measures single-seed center-masked sensitivities on the same 512-pixel scoring grid. LaMa references match the input aperture of the compared SDXL arm (stride 4 equivalent for 1024-pixel inference and stride 8 for 512-pixel inference).
+
+\Needspace{5\baselineskip}
+\smallskip\noindent\textit{Panels G--I.} In G, the 40-work PowerPaint v1 comparison (240 conditions) is the exact four-model intersection. Its MAE reduction is 44.7\% from the unrounded means. The other three intervals on this intersection were recomputed from frozen scores. The separate 60-work SDXL row uses all 360 paired conditions. Mask expansion left zero missed pixels in the six tested geometries. PowerPaint v1 scored 300/360 conditions (83.3\%; 44 complete works) with original masks and 281/360 (78.1\%; 41 complete works) with expanded masks. Counts went from 64 to 55 of 90 for oil on canvas and from 70 to 64 of 90 for oil on wood. Both masks scored 275 conditions. Original only, expanded only, and neither scored 25, 6, and 54.
+
+\smallskip\noindent In H, PowerPaint v1 is compared with LaMa on the same conditions within each row. The safety-on complete cohort (41 works, 246 conditions), withheld-only replay (19 works, 79 conditions), and combined cohort (60 works, 360 conditions) have different denominators. The combined cohort contains 281 safety-on outputs and 79 successful replays. Museum catalog descriptions of the affected works covered people (12 works, 58 flagged conditions), animals (3 works, 6), and landscapes, woodlands or flora (4 works, 15).
+
+\smallskip\noindent In I, \(15+15\) counts independent watercolor-on-paper and oil-on-canvas groups within each museum. The reported contrast subtracts the canvas group mean SDXL-minus-LaMa gap from the watercolor group mean gap, with artwork resampling within each stratum. The intervals are descriptive.
 \endgroup
 \end{landscape}

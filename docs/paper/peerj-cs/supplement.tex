@@ -4,10 +4,11 @@
 \usepackage[T1]{fontenc}
 \usepackage[nott]{newtxtext}
 \usepackage{newtxmath}
-\usepackage{array,booktabs,longtable,needspace,pdflscape,xurl}
+\usepackage{array,booktabs,graphicx,longtable,needspace,pdflscape,xurl}
 \usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{2em}
 \renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
 \title{\Large\bfseries Supplemental Information\\[.35em]\large\normalfont Three Protocol Choices Shape Measured Fidelity of AI Inpainting on Museum Paintings}
 \author{Wei Meng \and Wei Xiong \and Zhanhao Liang}
 \date{}
@@ -119,4 +120,12 @@ Contiguous loss 5\% & 6.39\% / 6.40\% & 1.158 & +0.0054 [0.0013, 0.0096] (n = 14
 
 \clearpage
 \input{tables/TableS2.tex}
+
+\begin{landscape}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth,height=132mm,keepaspectratio]{figures/figure-S1-forest.pdf}
+\caption{Protocol and sensitivity effects on masked MAE. Points show paired differences (comparison minus reference) and lines show their 95\% bootstrap percentile intervals as reported in Table S2. The sample size \(n\) counts paired works. The grey band marks the pre-specified \(\pm 0.01\) MAE practical margin, and the dashed line marks no difference. Filled blue markers denote intervals entirely outside the margin. Open grey markers denote intervals that reach it. Each panel has its own horizontal scale. Panels A--H show the selected paired effects from Table S2. The additional common-cohort alignment comparisons and the between-medium contrasts are reported in Table S2.}\label{figure:s1}
+\end{figure}
+\end{landscape}
 \end{document}

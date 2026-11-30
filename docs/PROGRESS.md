@@ -4,11 +4,11 @@
 
 ## 当前状态
 
-*PeerJ Computer Science* 稿件结构与分段摘要已审。三位作者署名及学校级单位已确认。MIT 复现代码已注册版本 DOI，正文已写入归档链接并重编。八个机器可读评审补件已备。Table S2 已补齐 A–I，Figure S1 已用最终 CSV 重绘并编入补充文章。待 Gemini 修订正文可读性，再由 Codex 核对删减出处、数字密度并重编。已按作者确认写入无基金、无利益冲突、三人贡献和 GPT-6 致谢。投稿前仍待确认译文核对责任、历史 AI 版本及署名要求，并上传评审附件。真实破损实验仍待供体出处映射和掩码授权。[投稿交接](paper/SUBMISSION_PEERJ_CS.md) · [LaTeX 复现说明](paper/peerj-cs/README.md)
+*PeerJ Computer Science* 稿件结构与分段摘要已审。三位作者署名及学校级单位已确认。MIT 复现代码已注册版本 DOI，正文已写入归档链接并重编。八个机器可读评审补件已备。Table S2 已补齐 A–I，Figure S1 已用最终 CSV 重绘并编入补充文章。Gemini 的可读性修订已由 Codex 逐项核对，补充材料和审查包已重编，待 Claude 审查。已按作者确认写入无基金、无利益冲突、三人贡献和 GPT-6 致谢。投稿前仍待确认译文核对责任、历史 AI 版本及署名要求，并上传评审附件。真实破损实验仍待供体出处映射和掩码授权。[投稿交接](paper/SUBMISSION_PEERJ_CS.md) · [LaTeX 复现说明](paper/peerj-cs/README.md)
 
 ## 待办
 
-- [ ] **Codex · 重出 Figure S1**：拉取 `claude/figs1-band` 的绘图修正（灰带和零线只画到数据行，去掉标题白底框），在服务器重跑 `make_figS1.py`，替换补充材料里的 PDF 与独立 PNG，重编并更新清单哈希（可与可读性核对一起做）
+- [x] **Codex · 重出 Figure S1**：按 PR #56 在服务器重绘，已替换补充文章矢量 PDF 与独立 PNG，复验 34 项配对效应及 Arimo 嵌入。
 
 - [x] **Gemini · 写作讨论**：已在 [写作讨论](paper/WRITING_DISCUSSION.md) 回答五个问题（四项可读性诊断、§4.3 第一段改前/改后示范、协议效应森林图与补表利弊分析、对初版 skill 规则的逐条意见及 10 条英文规则草案、审稿人视角五条建议），分支 `gemini/writing-discussion`（待 Claude 审查汇总后启动正文减数字修订）
 
@@ -20,9 +20,9 @@
 
 - [x] **Codex · Table S2 补 G–I 组**：对齐、重放、画材对照新增 10 项比较、30 行指标。脚本确认 PR #53 审查指出的 31 个四位小数均已有可读表格承接。
 
-- [ ] **Gemini · 正文减数字（可读性）**（Table S2 合并后）：按已定稿的 [可读性任务书](paper/READABILITY_PASS.md) 修订 `peerj-cs/manuscript.tex`：减数字、拆长句、给实验起短名、加过渡句、§5.3 拆成条目；分支 `gemini/peerj-readability`
+- [x] **Gemini · 正文减数字（可读性）**（Table S2 合并后）：按已定稿的 [可读性任务书](paper/READABILITY_PASS.md) 完成 `peerj-cs/manuscript.tex` 修订（减数字、拆长句、§3.3 给实验起短名、§4 稳健性归尾与小节过渡句、§5.3 拆成五条带粗体短标题条目、引用 Table S2 与 Figure S1），分支 `gemini/peerj-readability`（待 Codex 核对与 Claude 审查）
 
-- [ ] **Codex · 核对减数字修订**：列出删掉的每个数字及其在表格或补件中的出处，核对保留值，重算密度，重编投稿包
+- [x] **Codex · 核对减数字修订**：逐节核对删减出处和保留值，确认 Results 每节每百词不超过 11.65 个数字、区间 16 个。核对稿和新包交 PR #57。[逐项核对](paper/peerj-cs/READABILITY_AUDIT.md)
 
 - [x] **Codex · 图 1(a)、图 2 换明亮示例**（2026-11-25）：服务器重跑 `build.sh` 后已验收 PowerPoint 和 PDF。1(a) 新例 `watercolor_paper_02_crack_01` 漏覆盖 57.8%，已在 PR #36 告知 Gemini。[素材与清单](paper/FIGURES.md)
 
@@ -121,6 +121,19 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · Codex · 核对正文减数字并重出投稿包
+- 对照基准稿与 PR #57，逐段验证删减和保留的数值，限定比较参照与样本范围。0.0123 的分层 LPIPS 点估计恢复在正文，表注补齐已核实的计数。
+- 重算 Results 的数字密度与区间数，核对首引图表编号及保护区段。用 PR #56 的绘图修正在服务器重出 Figure S1。
+- 重编正文和补充文章，已核验审查包源码和文件哈希。新版归档在数据盘 `paper/peerj-cs-submission/readability-20261129/`。[数字逐项表](paper/peerj-cs/READABILITY_AUDIT.md)
+
+### 2026-11-30 · Gemini · gemini/peerj-readability（PeerJ 正文减数字与可读性修订）
+- **完成**：在 Codex 补齐 Table S2（A–I 组）与 Claude 定稿 Figure S1 合并后，按 [可读性任务书](paper/READABILITY_PASS.md) 修订 `docs/paper/peerj-cs/manuscript.tex`（严格不动摘要、关键词、图 1–6 环境与图注、表 1–7 源文件、补充材料、致谢与各项声明）：
+  1. **减数字与控区间**：Results 各小节（§4.1–§4.5）数字密度全部压至每 100 词 5.9–10.6 个（原为 16.5–28.6；去除版本号与下标后 5.3–9.1/100 词），括号置信区间总数由 57 个压至 16 个（≤ 20），每句最多 1 个区间；保留的精确数值小数位与表格完全一致，且杜绝 `"lowered by −..."` 双重否定；
+  2. **实验短名与集中参数**：§3.3 统一定义 `main setup`、`original-mask comparison`、`native-scale pilot`、`center-masked pilot`、`model-card setup`、`ring-prefill setup`、`safety replay` 七个短名并锚定队列、变量与对应表，后文一律复用短名；
+  3. **拆长句、加过渡与归拢稳健性**：拆解 §3.1 第二句、§3.2–§3.3、§4.2 第二段、§4.3 第三段等长句（§4 无超 42 词长句、§3 无超 45 词长句）；§4.1–§4.4 各小节末以 `\textbf{Robustness checks.}` 单独收束敏感性与排除检验，并在 §4.1→§4.5 之间加入递进排查过渡句；在合适位置呼应灰阶与实用阈值倍数直觉，引用补充材料 `Table S2`（Panels A–I）与 `Figure S1`；
+  4. **引言贡献与局限排版**：引言四条贡献各收束至至多一个数量事实（单一数字或成对对比）；§5.3 五条局限拆成带粗体短标题的编号条目，内容不增不删。
+- **验证**：Python 自动化脚本核验 Results 各小节数字密度均 ≤ 10.6/100 词、总区间 16 个且每句 ≤ 1、零双重否定、全部 221 个从 Results 移出的小数均已在表 1–7 / S1 / S2 中逐一核实存在、零新增未核实小数、56 个引用键 1-to-1 保持一致、摘要/图 1–6/致谢与声明逐字节未改、LaTeX 大括号与环境完全配平；`git diff --check` 通过。
 
 ### 2026-11-30 · Claude · claude/figs1-band
 - **审查并合并 PR #55**（Table S2 补 G–I、Figure S1 入补充材料）：原有 120 行 CSV 数值不变；Results 中 265 个四位小数已全部能在表 1–7、S1、S2 查到，Gemini 可以开始删数。

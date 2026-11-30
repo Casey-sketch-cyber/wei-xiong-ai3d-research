@@ -4,13 +4,13 @@
 
 ## 当前状态
 
-*PeerJ Computer Science* 稿件结构与分段摘要已审。三位作者署名及学校级单位已确认。MIT 复现代码已注册版本 DOI，正文已写入归档链接并重编。八个机器可读评审补件已备。Table S2 已补齐 A–I，Figure S1 已用最终 CSV 重绘并编入补充文章。Gemini 的可读性修订已由 Codex 逐项核对，补充材料和审查包已重编，待 Claude 审查。已按作者确认写入无基金、无利益冲突、三人贡献和 GPT-6 致谢。投稿前仍待确认译文核对责任、历史 AI 版本及署名要求，并上传评审附件。真实破损实验仍待供体出处映射和掩码授权。[投稿交接](paper/SUBMISSION_PEERJ_CS.md) · [LaTeX 复现说明](paper/peerj-cs/README.md)
+*PeerJ Computer Science* 稿件结构与分段摘要已审。三位作者署名及学校级单位已确认。MIT 复现代码已注册版本 DOI，正文已写入归档链接并重编。八个机器可读评审补件已备。Table S2 已补齐 A–I，Figure S1 已用最终 CSV 重绘并编入补充文章。Gemini 的可读性修订已由 Claude 审查合并。表格重点加粗和 §4.3 目视审查分段已重编并核验，待 Claude 审查新版。已按作者确认写入无基金、无利益冲突、三人贡献和 GPT-6 致谢。投稿前仍待确认译文核对责任、历史 AI 版本及署名要求，并上传评审附件。真实破损实验仍待供体出处映射和掩码授权。[投稿交接](paper/SUBMISSION_PEERJ_CS.md) · [LaTeX 复现说明](paper/peerj-cs/README.md)
 
 ## 待办
 
-- [ ] **Codex · 表格加粗突出重点**（作者已同意）：按 [表格加粗任务书](paper/TABLE_EMPHASIS.md) 改表 1–6 和 Table S2，表 7 不加粗、只加表注；用脚本判定、逐字核对数值不变；与 Visual audit 那次重编合并；分支 `codex/table-emphasis`
+- [x] **Codex · 表格加粗突出重点**：按[任务书](paper/TABLE_EMPHASIS.md)核验并突出 61 个数据格，其中 Table S2 的 25 个与 Figure S1 实心点一致。表 6、表 7 用表注说明。脚本核对全表数值和顺序。
 
-- [ ] **Codex · 重编投稿包**：合入 §4.3 “Visual audit.” 分段（Claude，`claude/visual-audit-para`），重编正文 PDF 与源码 ZIP 并更新清单哈希
+- [x] **Codex · 重编投稿包**：从主线合入 §4.3 “Visual audit.” 分段和表格样式。重编正文、补件与源码 ZIP，更新清单哈希。
 
 - [x] **Codex · 重出 Figure S1**：按 PR #56 在服务器重绘，已替换补充文章矢量 PDF 与独立 PNG，复验 34 项配对效应及 Arimo 嵌入。
 
@@ -125,6 +125,11 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · Codex · 核验表格加粗并重编投稿包
+- 表 1–5 与 Table S2 按任务书标出 61 个数据格。Table S2 的 25 项和 Figure S1 实心点一一对应。表 6 的 LaMa 全行最低，表 7 的 Cleveland 纸本水彩 PowerPaint 区间跨 +0.01，均在表注说明。
+- 用可复跑脚本确认表内数值、行列及顺序未变。从最新源码重编 29 页正文（含 §4.3 的 Visual audit 段）与 11 页补件，核对 56 条参考文献及图表首引次序。
+- 新版核验后归档到服务器数据盘 `paper/peerj-cs-submission/table-emphasis-20261129/`。[复编说明](paper/peerj-cs/README.md)
 
 ### 2026-11-30 · Claude · claude/table-emphasis
 - **表格加粗方案**：作者发现表格没有突出重点。规则是：结果表加粗同组最小值，差值表加粗区间整个在阈值外的格子（与 Figure S1 一致）；去掉表 5 的整行加粗；表 7 加粗会占满整列，所以只加表注。交 Codex 执行。

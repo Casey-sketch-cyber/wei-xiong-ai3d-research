@@ -15,7 +15,7 @@ pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
 pdflatex -interaction=nonstopmode -halt-on-error cover-letter.tex
 ```
 
-辅助 PDF 使用独立的单栏格式。补充文件在系统中标为 `Supplemental Article S1`。投稿表单说明供作者填写字段时使用。`tables/Table1.tex` 至 `tables/Table7.tex` 是正文的可编辑表源。补充文章的 [Table S2](tables/TableS2.tex) 汇总 29 项冻结对照。[效应 CSV](figdata/protocol_effects.csv) 按比较和指标逐行给出参照组、作品数、条件数、配对次数、两组均值、差值、区间和来源。差值方向统一为比较组减参照组。
+辅助 PDF 使用独立的单栏格式。补充文件在系统中标为 `Supplemental Article S1`。投稿表单说明供作者填写字段时使用。`tables/Table1.tex` 至 `tables/Table7.tex` 是正文的可编辑表源。补充文章的 [Table S2](tables/TableS2.tex) 汇总 39 项冻结对照。[效应 CSV](figdata/protocol_effects.csv) 按比较和指标逐行给出参照组、作品数、条件数、配对次数、两组均值、差值、区间和来源。差值方向统一为比较组减参照组。`figure_s1=yes` 标记 34 项用于森林图的配对 MAE 效应。G 组的额外共同队列比较和 I 组的独立画材对照见表。
 
 ## 图件映射
 
@@ -27,5 +27,6 @@ pdflatex -interaction=nonstopmode -halt-on-error cover-letter.tex
 | Fig4.png | `figure-4-latent-coverage.pdf` |
 | Fig5.png | `figure-6-powerpaint-coverage.pdf` |
 | Fig6.png | `figure-5-condition-mae.pdf` |
+| FigS1.png | `figure-S1-forest.pdf`，同图嵌入补充文章 |
 
-图号随正文首次引用。独立 PNG 从对应矢量 PDF 按 3000 px 宽渲染。审查包放在服务器数据盘的 `paper/peerj-cs-submission/table-s2-20261126/`，清单覆盖正文、独立补件、源 ZIP、六张 PNG 与七张表。独立复现代码采用 MIT，当前归档快照为 `0b34175`。审查包另含八个机器可读补件、SHA-256 索引及 MIT 软件 1.0.0 的归档快照。[复现仓库](https://github.com/liangdagongjue-code/mengwei/tree/0b3417599e6dfd88b9597789cfca762a91c66251) · [版本 DOI](https://doi.org/10.5281/zenodo.24561409)
+图号随正文首次引用。独立 PNG 从对应矢量 PDF 按 3000 px 宽渲染。审查包放在服务器数据盘的 `paper/peerj-cs-submission/figure-s1-20261129/`，清单覆盖正文、补充文章、源码 ZIP、六张正文图、独立 Figure S1、可编辑表和效应 CSV。独立复现代码采用 MIT，当前归档快照为 `0b34175`。审查包另含八个机器可读补件、SHA-256 索引及 MIT 软件 1.0.0 的归档快照。[复现仓库](https://github.com/liangdagongjue-code/mengwei/tree/0b3417599e6dfd88b9597789cfca762a91c66251) · [版本 DOI](https://doi.org/10.5281/zenodo.24561409)

@@ -4,18 +4,11 @@
 
 ## 当前状态
 
-*PeerJ Computer Science* 稿件结构与分段摘要已审。三位作者署名及学校级单位已确认。MIT 复现代码已注册版本 DOI，正文已写入归档链接并重编。八个机器可读评审补件已备。Table S2 已补齐 A–I，Figure S1 已用最终 CSV 重绘并编入补充文章。Gemini 的可读性修订已由 Claude 审查合并。Claude 已合并表格重点加粗和正文通读修订。Codex 已核对公开归档、为补件加上固定报告链接并重编审查包，待 Claude 审查链接修订。已按作者确认写入无基金、无利益冲突、三人贡献和 GPT-6 致谢。投稿前仍待确认译文核对责任、历史 AI 版本及署名要求，并上传评审附件。真实破损实验仍待供体出处映射和掩码授权。[投稿交接](paper/SUBMISSION_PEERJ_CS.md) · [LaTeX 复现说明](paper/peerj-cs/README.md)
+*PeerJ Computer Science* 稿件结构与分段摘要已审。三位作者署名及学校级单位已确认。MIT 复现代码 1.0.1 已公开，补件引用的七份报告已英译，正文与参考文献已换用新版 DOI。八个机器可读评审补件已备。Table S2 已补齐 A–I，Figure S1 已用最终 CSV 重绘并编入补充文章。Gemini 的可读性修订已由 Claude 审查合并。Claude 已合并表格重点加粗和正文通读修订。Claude 已合并公开报告链接修订。含英文报告链接的新版投稿包待 Claude 审查。已按作者确认写入无基金、无利益冲突、三人贡献和 GPT-6 致谢。投稿前仍待确认译文核对责任、历史 AI 版本及署名要求，并上传评审附件。真实破损实验仍待供体出处映射和掩码授权。[投稿交接](paper/SUBMISSION_PEERJ_CS.md) · [LaTeX 复现说明](paper/peerj-cs/README.md)
 
 ## 待办
 
-- [ ] **Codex · 归档报告改为英文并发新版**（作者决定，2026-11-30）：补充材料链接的 7 份报告（`NATIVE_REVIEW`、`AIC_REPLICATION`、`OFFICIAL_INFERENCE`、`ARCHITECTURE`、`NATIVE_APERTURE`、`RUN_PROVENANCE`、`LATENT_ALIGNMENT`）目前是中文，请在公开仓库 `liangdagongjue-code/mengwei` 中译成英文：
-  1. 英文版放在原路径（链接的文件名不变），中文原文移到 `docs/zh/` 保留；
-  2. 忠实翻译，不增删内容；数字、哈希、提交号、文件名、命令一律原样保留，并用脚本比对译文和原文的数字与哈希序列是否一致；
-  3. 报告里引用的其它中文文档，如果 Supplemental Article S1 也引用了，就一并翻译；
-  4. 发布新 release（如 `v1.0.1`），由 Zenodo 自动生成新版本 DOI；
-  5. 更新稿件：`\archivedreport` 的提交号、补充材料里的 Zenodo 归档目录名、正文 Data Availability 与参考文献中的版本 DOI；
-  6. 重编投稿包并更新哈希。这是投稿前最后一次重编。
-  （Claude 原先加的“报告为中文”说明句已按作者意见撤回。）
+- [x] **Codex · 归档报告改为英文并发新版**（作者决定，2026-11-30）：英译七份报告，中文原件保留在 `docs/zh/`。数字、哈希、路径和命令逐项核验。已发布 [GitHub v1.0.1](https://github.com/liangdagongjue-code/mengwei/releases/tag/v1.0.1) 和 [Zenodo 同系列新版](https://doi.org/10.5281/zenodo.24677189)，已更新稿件和投稿包。
 
 - [x] **Codex · 补充材料里的仓库路径**：核验 Zenodo 软件归档根目录和七份公开报告的固定链接，删去两处工作仓库决策记录引用，注明运行旁车文件保存在实验服务器。已将 PR #61 的两处正文修改编入新版。
 
@@ -136,6 +129,11 @@
 ---
 
 ## 工作记录
+
+### 2026-11-30 · Codex · 发布英文报告归档并重编投稿包
+- 完成七份报告的英文翻译。逐行核验 1,956 个数字、46 个哈希或提交号、命令、路径和链接目标。中文原件与旧归档逐字节一致。
+- 发布 [GitHub v1.0.1](https://github.com/liangdagongjue-code/mengwei/releases/tag/v1.0.1)。旧 Zenodo 记录采用独立上传，本次在同一记录下发布 [1.0.1](https://doi.org/10.5281/zenodo.24677189)，两处公开下载的 ZIP 校验值相同。[译文审查](https://github.com/liangdagongjue-code/mengwei/pull/1)
+- 投稿版正文、补件及参考文献已更新到新版 DOI 和固定提交。重编并核验 57 条参考文献、PDF 链接和 31 个附件 SHA-256。审查包归档于服务器数据盘 `paper/peerj-cs-submission/english-reports-20261130/`。
 
 ### 2026-11-30 · Claude · claude/english-reports
 - **按作者意见**：撤回补充材料中“报告为中文”的说明句，改由 Codex 把 7 份归档报告译成英文并发布新版归档。

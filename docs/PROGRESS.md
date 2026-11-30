@@ -4,11 +4,11 @@
 
 ## 当前状态
 
-*PeerJ Computer Science* 稿件结构与分段摘要已审。三位作者署名及学校级单位已确认。MIT 复现代码已注册版本 DOI，正文已写入归档链接并重编。八个机器可读评审补件已备。Table S2 已补齐 A–I，Figure S1 已用最终 CSV 重绘并编入补充文章。Gemini 的可读性修订已由 Claude 审查合并。表格重点加粗和 §4.3 目视审查分段已重编并核验，待 Claude 审查新版。已按作者确认写入无基金、无利益冲突、三人贡献和 GPT-6 致谢。投稿前仍待确认译文核对责任、历史 AI 版本及署名要求，并上传评审附件。真实破损实验仍待供体出处映射和掩码授权。[投稿交接](paper/SUBMISSION_PEERJ_CS.md) · [LaTeX 复现说明](paper/peerj-cs/README.md)
+*PeerJ Computer Science* 稿件结构与分段摘要已审。三位作者署名及学校级单位已确认。MIT 复现代码已注册版本 DOI，正文已写入归档链接并重编。八个机器可读评审补件已备。Table S2 已补齐 A–I，Figure S1 已用最终 CSV 重绘并编入补充文章。Gemini 的可读性修订已由 Claude 审查合并。Claude 已合并表格重点加粗和正文通读修订。Codex 已核对公开归档、为补件加上固定报告链接并重编审查包，待 Claude 审查链接修订。已按作者确认写入无基金、无利益冲突、三人贡献和 GPT-6 致谢。投稿前仍待确认译文核对责任、历史 AI 版本及署名要求，并上传评审附件。真实破损实验仍待供体出处映射和掩码授权。[投稿交接](paper/SUBMISSION_PEERJ_CS.md) · [LaTeX 复现说明](paper/peerj-cs/README.md)
 
 ## 待办
 
-- [ ] **Codex · 补充材料里的仓库路径**：Supplemental Article S1 第 93、96 行等处引用了 `docs/NATIVE_APERTURE.md`、`docs/RUN_PROVENANCE.md`、`docs/LATENT_ALIGNMENT.md` 等工作仓库路径，审稿人看不到。请核对这些文件是否在 Zenodo 归档的公开仓库 `mengwei` 中：在的话写明是归档内的路径；不在的话改为指向补充数据或删去。改完后重编投稿包（含 Claude 通读的两处修改）
+- [x] **Codex · 补充材料里的仓库路径**：核验 Zenodo 软件归档根目录和七份公开报告的固定链接，删去两处工作仓库决策记录引用，注明运行旁车文件保存在实验服务器。已将 PR #61 的两处正文修改编入新版。
 
 - [x] **Codex · 表格加粗突出重点**：按[任务书](paper/TABLE_EMPHASIS.md)核验并突出 61 个数据格，其中 Table S2 的 25 个与 Figure S1 实心点一致。表 6、表 7 用表注说明。脚本核对全表数值和顺序。
 
@@ -127,6 +127,11 @@
 ---
 
 ## 工作记录
+
+### 2026-11-29 · Codex · 核验公开报告链接并重编投稿包
+- 同步主线 PR #60 和 #61，编入引言拆句及方法部分对 Supplemental Article S1 的引用。
+- 匿名核验 Zenodo 1.0.0 中的七份报告，与固定 GitHub 提交逐份比对。正文和补件已加可点击链接，补件注明归档路径及运行旁车文件的保存位置。
+- 重编 29 页正文、11 页补充文章和 LaTeX 源码 ZIP。已核验 PDF 链接、56 条参考文献、图表编号和投稿包 SHA-256。新版位于数据盘 `paper/peerj-cs-submission/public-links-20261129/`。
 
 ### 2026-11-30 · Claude · claude/final-read
 - **审查并合并 PR #60**（表格加粗）：表体数值与 main 一致；加粗格子逐个按规则复核；Table S2 的 25 个加粗点与 Figure S1 的实心点一一对应。

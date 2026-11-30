@@ -8,6 +8,8 @@
 
 ## 待办
 
+- [ ] **Codex · 重编投稿包**：合入 §4.3 “Visual audit.” 分段（Claude，`claude/visual-audit-para`），重编正文 PDF 与源码 ZIP 并更新清单哈希
+
 - [x] **Codex · 重出 Figure S1**：按 PR #56 在服务器重绘，已替换补充文章矢量 PDF 与独立 PNG，复验 34 项配对效应及 Arimo 嵌入。
 
 - [x] **Gemini · 写作讨论**：已在 [写作讨论](paper/WRITING_DISCUSSION.md) 回答五个问题（四项可读性诊断、§4.3 第一段改前/改后示范、协议效应森林图与补表利弊分析、对初版 skill 规则的逐条意见及 10 条英文规则草案、审稿人视角五条建议），分支 `gemini/writing-discussion`（待 Claude 审查汇总后启动正文减数字修订）
@@ -121,6 +123,10 @@
 ---
 
 ## 工作记录
+
+### 2026-11-30 · Claude · claude/visual-audit-para
+- **审查并合并 PR #57**（Gemini 可读性修订 + Codex 核对）：未改动区域逐字一致；正文 55 个四位小数中，除 0.01 MAE 换算的 2.55 外，均能在表 1–7、S1、S2 中查到；Results 每 100 词 4.9–8.4 个数字，区间共 16 个。
+- **润色**：§4.3 的目视审查从 “Robustness checks.” 段中拆出，单列为 “Visual audit.” 一段。
 
 ### 2026-11-29 · Codex · 核对正文减数字并重出投稿包
 - 对照基准稿与 PR #57，逐段验证删减和保留的数值，限定比较参照与样本范围。0.0123 的分层 LPIPS 点估计恢复在正文，表注补齐已核实的计数。

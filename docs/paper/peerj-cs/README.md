@@ -29,6 +29,6 @@ pdflatex -interaction=nonstopmode -halt-on-error cover-letter.tex
 | Fig6.png | `figure-5-condition-mae.pdf` |
 | FigS1.png | `figure-S1-forest.pdf`，同图嵌入补充文章 |
 
-图号随正文首次引用。独立 PNG 从对应矢量 PDF 按 3000 px 宽渲染。审查包放在服务器数据盘的 `paper/peerj-cs-submission/readability-20261129/`，清单覆盖正文、补充文章、源码 ZIP、六张正文图、独立 Figure S1、可编辑表和效应 CSV。独立复现代码采用 MIT，当前归档快照为 `0b34175`。审查包另含八个机器可读补件、SHA-256 索引及 MIT 软件 1.0.0 的归档快照。[复现仓库](https://github.com/liangdagongjue-code/mengwei/tree/0b3417599e6dfd88b9597789cfca762a91c66251) · [版本 DOI](https://doi.org/10.5281/zenodo.24561409)
+图号随正文首次引用。独立 PNG 从对应矢量 PDF 按 3000 px 宽渲染。审查包放在服务器数据盘的 `paper/peerj-cs-submission/table-emphasis-20261129/`，清单覆盖正文、补充文章、源码 ZIP、六张正文图、独立 Figure S1、可编辑表和效应 CSV。独立复现代码采用 MIT，当前归档快照为 `0b34175`。审查包另含八个机器可读补件、SHA-256 索引及 MIT 软件 1.0.0 的归档快照。[复现仓库](https://github.com/liangdagongjue-code/mengwei/tree/0b3417599e6dfd88b9597789cfca762a91c66251) · [版本 DOI](https://doi.org/10.5281/zenodo.24561409)
 
-正文可读性修订中移出的数值按原段、比较组和表格出处列在[逐项核对附表](READABILITY_AUDIT.md)。
+正文可读性修订中移出的数值按原段、比较组和表格出处列在[逐项核对附表](READABILITY_AUDIT.md)。运行 `python3 docs/paper/peerj-cs/tables/emphasis_check.py` 可复验表格加粗规则并列出各格。

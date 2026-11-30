@@ -122,8 +122,9 @@ def draw_panel(ax, heading, rows, heading_x):
     ax.set_xlim(lo - pad, hi + pad)
     ax.set_ylim(0.35, n + 1.25)
     ax.patch.set_alpha(0)
-    ax.axvspan(-MARGIN, MARGIN, color=BAND, lw=0, zorder=0)
-    ax.axvline(0, color=MUTED, lw=0.6, ls=(0, (3, 2)), zorder=1)
+    # Band and zero line span the data rows only, so the panel heading never sits on them.
+    ax.fill_betweenx([0.35, n + 0.5], -MARGIN, MARGIN, color=BAND, lw=0, zorder=0)
+    ax.plot([0, 0], [0.35, n + 0.5], color=MUTED, lw=0.6, ls=(0, (3, 2)), zorder=1)
     transform = ax.get_yaxis_transform()
     for y, row in zip(range(n, 0, -1), rows):
         beyond = row["lo"] > MARGIN or row["hi"] < -MARGIN
@@ -137,8 +138,7 @@ def draw_panel(ax, heading, rows, heading_x):
         ax.text(1.028, y, f"n = {row['n_works']}", transform=transform,
                 ha="left", va="center", fontsize=SIZE_TICK, color=MUTED)
     ax.text(heading_x, n + 0.84, heading, transform=transform, ha="left", va="center",
-            fontsize=SIZE_TITLE, fontweight="bold", color=INK,
-            bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5})
+            fontsize=SIZE_TITLE, fontweight="bold", color=INK)
     ax.set_yticks([])
     for spine in ("left", "right", "top"):
         ax.spines[spine].set_visible(False)

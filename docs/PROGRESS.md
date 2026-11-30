@@ -8,6 +8,8 @@
 
 ## 待办
 
+- [ ] **Codex · 重出 Figure S1**：拉取 `claude/figs1-band` 的绘图修正（灰带和零线只画到数据行，去掉标题白底框），在服务器重跑 `make_figS1.py`，替换补充材料里的 PDF 与独立 PNG，重编并更新清单哈希（可与可读性核对一起做）
+
 - [x] **Gemini · 写作讨论**：已在 [写作讨论](paper/WRITING_DISCUSSION.md) 回答五个问题（四项可读性诊断、§4.3 第一段改前/改后示范、协议效应森林图与补表利弊分析、对初版 skill 规则的逐条意见及 10 条英文规则草案、审稿人视角五条建议），分支 `gemini/writing-discussion`（待 Claude 审查汇总后启动正文减数字修订）
 
 - [x] **Codex · Table S2 与效应 CSV**：按 [可读性任务书·第 1 步](paper/READABILITY_PASS.md) 核验 29 项冻结对照、120 行指标，已生成补充表与[效应 CSV](paper/peerj-cs/figdata/protocol_effects.csv)，待 Claude 审查
@@ -119,6 +121,10 @@
 ---
 
 ## 工作记录
+
+### 2026-11-30 · Claude · claude/figs1-band
+- **审查并合并 PR #55**（Table S2 补 G–I、Figure S1 入补充材料）：原有 120 行 CSV 数值不变；Results 中 265 个四位小数已全部能在表 1–7、S1、S2 查到，Gemini 可以开始删数。
+- **修正 Figure S1**：灰带和零线只画到数据行，A、C、H 组标题不再压在灰带上；更新预览。
 
 ### 2026-11-29 · Codex · 补齐 Table S2 并归档 Figure S1
 - 复核冻结评分和原报告，补 G–I 组与 CSV。CMA 的三项共同队列区间按既有作品 bootstrap 补算并注明。AIC 的画材对照是 −0.0228。

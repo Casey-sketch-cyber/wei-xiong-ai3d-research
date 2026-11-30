@@ -8,6 +8,8 @@
 
 ## 待办
 
+- [ ] **Codex · 补充材料里的仓库路径**：Supplemental Article S1 第 93、96 行等处引用了 `docs/NATIVE_APERTURE.md`、`docs/RUN_PROVENANCE.md`、`docs/LATENT_ALIGNMENT.md` 等工作仓库路径，审稿人看不到。请核对这些文件是否在 Zenodo 归档的公开仓库 `mengwei` 中：在的话写明是归档内的路径；不在的话改为指向补充数据或删去。改完后重编投稿包（含 Claude 通读的两处修改）
+
 - [x] **Codex · 表格加粗突出重点**：按[任务书](paper/TABLE_EMPHASIS.md)核验并突出 61 个数据格，其中 Table S2 的 25 个与 Figure S1 实心点一致。表 6、表 7 用表注说明。脚本核对全表数值和顺序。
 
 - [x] **Codex · 重编投稿包**：从主线合入 §4.3 “Visual audit.” 分段和表格样式。重编正文、补件与源码 ZIP，更新清单哈希。
@@ -125,6 +127,10 @@
 ---
 
 ## 工作记录
+
+### 2026-11-30 · Claude · claude/final-read
+- **审查并合并 PR #60**（表格加粗）：表体数值与 main 一致；加粗格子逐个按规则复核；Table S2 的 25 个加粗点与 Figure S1 的实心点一一对应。
+- **投稿前通读正文**：§3.1 把补充材料写成了仓库路径 `docs/paper/SUPPLEMENT.md`，改为 “Supplemental Article S1”；引言第三段 70 多词的长句拆成两句，并更正为每幅画只取一个裁块。补充材料里引用工作仓库路径的问题登记给 Codex。
 
 ### 2026-11-29 · Codex · 核验表格加粗并重编投稿包
 - 表 1–5 与 Table S2 按任务书标出 61 个数据格。Table S2 的 25 项和 Figure S1 实心点一一对应。表 6 的 LaMa 全行最低，表 7 的 Cleveland 纸本水彩 PowerPaint 区间跨 +0.01，均在表注说明。

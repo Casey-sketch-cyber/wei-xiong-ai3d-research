@@ -8,6 +8,8 @@
 
 ## 待办
 
+- [ ] **Codex · 表格加粗突出重点**（作者已同意）：按 [表格加粗任务书](paper/TABLE_EMPHASIS.md) 改表 1–6 和 Table S2，表 7 不加粗、只加表注；用脚本判定、逐字核对数值不变；与 Visual audit 那次重编合并；分支 `codex/table-emphasis`
+
 - [ ] **Codex · 重编投稿包**：合入 §4.3 “Visual audit.” 分段（Claude，`claude/visual-audit-para`），重编正文 PDF 与源码 ZIP 并更新清单哈希
 
 - [x] **Codex · 重出 Figure S1**：按 PR #56 在服务器重绘，已替换补充文章矢量 PDF 与独立 PNG，复验 34 项配对效应及 Arimo 嵌入。
@@ -123,6 +125,9 @@
 ---
 
 ## 工作记录
+
+### 2026-11-30 · Claude · claude/table-emphasis
+- **表格加粗方案**：作者发现表格没有突出重点。规则是：结果表加粗同组最小值，差值表加粗区间整个在阈值外的格子（与 Figure S1 一致）；去掉表 5 的整行加粗；表 7 加粗会占满整列，所以只加表注。交 Codex 执行。
 
 ### 2026-11-30 · Claude · claude/visual-audit-para
 - **审查并合并 PR #57**（Gemini 可读性修订 + Codex 核对）：未改动区域逐字一致；正文 55 个四位小数中，除 0.01 MAE 换算的 2.55 外，均能在表 1–7、S1、S2 中查到；Results 每 100 词 4.9–8.4 个数字，区间共 16 个。

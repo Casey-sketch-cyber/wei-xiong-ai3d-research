@@ -4,9 +4,17 @@
 
 ## 当前状态
 
-*PeerJ Computer Science* 稿件结构与分段摘要已审。三位作者署名及学校级单位已确认。MIT 复现代码 1.0.1 已公开，补件引用的七份报告已英译，正文与参考文献已换用新版 DOI。八个机器可读评审补件已备。Table S2 已补齐 A–I，Figure S1 已用最终 CSV 重绘并编入补充文章。Gemini 的可读性修订已由 Claude 审查合并。Claude 已合并表格重点加粗和正文通读修订。Claude 已合并公开报告链接修订。含英文报告链接的新版投稿包待 Claude 审查。已按作者确认写入无基金、无利益冲突、三人贡献和 GPT-6 致谢。投稿前仍待确认译文核对责任、历史 AI 版本及署名要求，并上传评审附件。真实破损实验仍待供体出处映射和掩码授权。[投稿交接](paper/SUBMISSION_PEERJ_CS.md) · [LaTeX 复现说明](paper/peerj-cs/README.md)
+作者决定按最新的论文写作 skill **全文重写**（含题目），仍投 *PeerJ Computer Science*。现稿（PR #65 后的投稿包，已核对）作为基线保留。按 [重写任务书](paper/REWRITE_V6.md)：Gemini 先交故事方案和题目候选 → Claude 审、作者选题目 → Gemini 写 `manuscript-v6.tex` → Claude 审 → Codex 核数字与引文并重编。[重写任务书](paper/REWRITE_V6.md) · [投稿说明](paper/SUBMISSION_PEERJ_CS.md)
 
 ## 待办
+
+- [ ] **Gemini · 重写第一步：故事方案**：按 [重写任务书](paper/REWRITE_V6.md) 写 `docs/paper/REWRITE_PLAN.md`（一句话中心信息、关键内容表、3–5 个题目候选附中文直译、关键词、白话摘要、段落级大纲、挪入补充材料清单、术语白话表），参考 PeerJ CS 同刊论文；分支 `gemini/rewrite-plan`
+
+- [ ] **作者 · 选题目**：在故事方案的候选题目里挑一个（或提修改意见）
+
+- [ ] **Gemini · 重写第二步：全文**：方案确认后写 `peerj-cs/manuscript-v6.tex`，每节跑 `docs/paper/tools/readability_tex.py` 达到 skill 预算；分支 `gemini/rewrite-v6`
+
+- [ ] **Codex · v6 核对与重编**：比对 v6 与基线的数字序列和引文键，核对出处，替换 `manuscript.tex` 并重出投稿包
 
 - [x] **Codex · 归档报告改为英文并发新版**（作者决定，2026-11-30）：英译七份报告，中文原件保留在 `docs/zh/`。数字、哈希、路径和命令逐项核验。已发布 [GitHub v1.0.1](https://github.com/liangdagongjue-code/mengwei/releases/tag/v1.0.1) 和 [Zenodo 同系列新版](https://doi.org/10.5281/zenodo.24677189)，已更新稿件和投稿包。
 
@@ -129,6 +137,10 @@
 ---
 
 ## 工作记录
+
+### 2026-12-01 · Claude · claude/rewrite-v6
+- **审查并合并 PR #65**（英文归档报告、1.0.1 版 DOI、新投稿包）。
+- **全文重写任务书**：作者认为题目看不懂，要求按最新的论文写作 skill 全文重写。用新写的 `docs/paper/tools/readability_tex.py` 量了现稿：平均句长 29.1 词，28% 的句子超过 35 词，最长 90 词，§4.3 每 100 词有 7.1 个内部术语，结论平均句长 44.7 词。写了 [重写任务书](paper/REWRITE_V6.md)，附 3 篇 PeerJ CS 同刊参考论文，派给 Gemini。
 
 ### 2026-11-30 · Codex · 发布英文报告归档并重编投稿包
 - 完成七份报告的英文翻译。逐行核验 1,956 个数字、46 个哈希或提交号、命令、路径和链接目标。中文原件与旧归档逐字节一致。

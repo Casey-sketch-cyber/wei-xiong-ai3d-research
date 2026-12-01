@@ -15,7 +15,7 @@
 
 [作者须知](https://peerj.com/journals/computer-science/author-instructions/) · [初投清单](https://d2pdyyx74uypu5.cloudfront.net/docs/Pre-Submission-Checklist-Computer-Science.pdf) · [PeerJ LaTeX 模板](https://www.overleaf.com/latex/templates/latex-template-for-peerj-journal-submissions/ptdwfrqxqzbn)
 
-正文及补件已登记 Wei Meng、Wei Xiong 和 Zhanhao Liang，Wei Xiong 为通讯作者。作者确认前两位采用学校级单位。全体作者已同意投稿。MIT 复现代码已独立公开，正文包含 GitHub 链接和 Zenodo 软件 1.0.0 的版本 DOI。[复现仓库](https://github.com/liangdagongjue-code/mengwei) · [软件归档](https://doi.org/10.5281/zenodo.24561409)
+正文及补件已登记 Wei Meng、Wei Xiong 和 Zhanhao Liang，Wei Xiong 为通讯作者。作者确认前两位采用学校级单位。全体作者已同意投稿。MIT 复现代码已独立公开，正文与参考文献引用 Zenodo 软件 1.0.1 的版本 DOI。补充文章链接 1.0.1 的七份英文报告，归档也保存了中文原件。[复现仓库](https://github.com/liangdagongjue-code/mengwei) · [软件归档](https://doi.org/10.5281/zenodo.24677189)
 
 作者确认研究无基金和利益冲突。Wei Meng 做实验并撰写初稿，Wei Xiong 设计论文的主要研究创新点，Zhanhao Liang 做实验。Wei Xiong 和 Zhanhao Liang 另参与审阅修改稿件。生成式 AI 声明只放在致谢一处（作者选定）：先是作者提供的 GPT-6 翻译与润色原文，后接一句 Claude、Gemini、Codex 的实际用途；方法部分不再单设 AI 小节，不写工具版本号。
 

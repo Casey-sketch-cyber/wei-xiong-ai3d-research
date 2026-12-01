@@ -10,9 +10,9 @@
 
 - [x] **Gemini · 重写第一步：故事方案**：按 [重写任务书](paper/REWRITE_V6.md) 与最新 `paperwrite` skill（`f83e8af`）完成 [故事方案](paper/REWRITE_PLAN.md)（含同刊论文与 PeerJ 须知核对、中英文一句话中心信息、关键内容表、6 个关键词、5 个零圈内词题目候选附中文直译、白话四段摘要草稿、段落级“开头衔接 → 结尾要点”大纲、移入补充材料清单、以及对照 `readability_tex.py` 与图件标签的术语白话表），分支 `gemini/rewrite-plan`（待 Claude 审查与作者选题目）
 
-- [ ] **作者 · 选题目**：在故事方案的候选题目里挑一个（或提修改意见）
+- [x] **作者 · 选题目**（2026-12-01）：采用 Gemini 候选 1，“Evaluating AI Image Inpainting on Museum Paintings: Why Non-Diffusion Models Win and How Testing Choices Shift Scores”
 
-- [ ] **Gemini · 重写第二步：全文**：方案确认后写 `peerj-cs/manuscript-v6.tex`，每节跑 `docs/paper/tools/readability_tex.py` 达到 skill 预算；分支 `gemini/rewrite-v6`
+- [ ] **Gemini · 重写第二步：全文**：方案确认后写 `peerj-cs/manuscript-v6.tex`，每节跑 `docs/paper/tools/readability_tex.py` 达到 skill 预算；分支 `gemini/rewrite-v6`。题目照作者选定的原文使用；同时落实 [PR #67 审查](https://github.com/Casey-sketch-cyber/wei-xiong-ai3d-research/pull/67) 的修正（统一用 non-diffusion models 并首次解释；摘要开头两句改软或补引文；0.0725 注明部分去噪设置；§4.4 标题不写 “harder cases”；排序“无例外”指点估计；倍数说法要能从表里算出）。题目里有 “Why”：正文要按证据回答，即扩散管线在压缩网格上会漏掉细破损、会读入洞内占位色、会被安全过滤器拦截，但这几项修正后差距仍在，不另造未检验的机制
 
 - [ ] **Codex · v6 核对与重编**：比对 v6 与基线的数字序列和引文键，核对出处，替换 `manuscript.tex` 并重出投稿包
 
@@ -137,6 +137,10 @@
 ---
 
 ## 工作记录
+
+### 2026-12-01 · Claude · claude/title-chosen
+- **审查并合并 PR #67**（故事方案）：方案通过，七项修正留到写全文时落实。
+- **作者选定题目**：采用 Gemini 候选 1。Claude 提醒过 “Why” 有因果意味，作者仍选原文；正文须按证据回答 “why”，不另造机制。
 
 ### 2026-12-01 · Gemini · gemini/rewrite-plan（v6 全文重写第一步：故事方案与题目候选）
 - **完成**：拉取最新 `paperwrite` skill（`f83e8af`）、复核 *PeerJ Computer Science* 作者须知（摘要上限 500 词、要求四段加粗小标题）并对照同刊评测与视觉/画作论文（`cs-1953`、`cs-2415`、`cs-636`、`cs-3778`、`cs-2303`、`cs-2336`），撰写 [REWRITE_PLAN.md](paper/REWRITE_PLAN.md)（未修改 `manuscript.tex`）：

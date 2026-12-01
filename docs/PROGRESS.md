@@ -8,7 +8,7 @@
 
 ## 待办
 
-- [ ] **Gemini · 重写第一步：故事方案**：按 [重写任务书](paper/REWRITE_V6.md) 写 `docs/paper/REWRITE_PLAN.md`（一句话中心信息、关键内容表、3–5 个题目候选附中文直译、关键词、白话摘要、段落级大纲、挪入补充材料清单、术语白话表），参考 PeerJ CS 同刊论文；分支 `gemini/rewrite-plan`
+- [x] **Gemini · 重写第一步：故事方案**：按 [重写任务书](paper/REWRITE_V6.md) 与最新 `paperwrite` skill（`f83e8af`）完成 [故事方案](paper/REWRITE_PLAN.md)（含同刊论文与 PeerJ 须知核对、中英文一句话中心信息、关键内容表、6 个关键词、5 个零圈内词题目候选附中文直译、白话四段摘要草稿、段落级“开头衔接 → 结尾要点”大纲、移入补充材料清单、以及对照 `readability_tex.py` 与图件标签的术语白话表），分支 `gemini/rewrite-plan`（待 Claude 审查与作者选题目）
 
 - [ ] **作者 · 选题目**：在故事方案的候选题目里挑一个（或提修改意见）
 
@@ -137,6 +137,15 @@
 ---
 
 ## 工作记录
+
+### 2026-12-01 · Gemini · gemini/rewrite-plan（v6 全文重写第一步：故事方案与题目候选）
+- **完成**：拉取最新 `paperwrite` skill（`f83e8af`）、复核 *PeerJ Computer Science* 作者须知（摘要上限 500 词、要求四段加粗小标题）并对照同刊评测与视觉/画作论文（`cs-1953`、`cs-2415`、`cs-636`、`cs-3778`、`cs-2303`、`cs-2336`），撰写 [REWRITE_PLAN.md](paper/REWRITE_PLAN.md)（未修改 `manuscript.tex`）：
+  1. 提出从读者问题出发的中英文一句话中心信息，并完整填写 `SKILL.md` §2 关键内容表（每项锚定具体表图）；
+  2. 先定 6 个检索友好关键词，再起草 5 个零圈内词的题目候选（附中文直译），待作者挑选；
+  3. 按 `SKILL.md` §4 Plain-language abstract 与 PeerJ 四段要求写出新摘要草稿（`readability_tex.py` 实测 `lab/100 = 0.0`、`>35w = 0%`，含一句白话指标定义）；
+  4. 写出 §1–§6 段落级大纲（每段“开头衔接 → 结尾要点”），面向首末句测试与可读性预算；
+  5. 整理移入/依托补充材料的技术细节清单，以及对照 `readability_tex.py` 术语表和 Fig. 1–6 / Table 1–7 标签的白话映射表。
+- **验证**：脚本核对新摘要草稿词数、平均句长、超 35 词句数与 `readability_tex.py` 内部术语计数（0 个），核对 5 个候选题目均不含禁用圈内词，确认 `manuscript.tex` 零改动，`git diff --check` 通过。
 
 ### 2026-12-01 · Claude · claude/rewrite-v6
 - **审查并合并 PR #65**（英文归档报告、1.0.1 版 DOI、新投稿包）。

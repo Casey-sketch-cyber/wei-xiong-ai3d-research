@@ -10,8 +10,8 @@
 | 表 1–7 | 逐表上传可编辑 TeX 源 |
 | Supplemental Article S1 | 单独 PDF，含 Notes S1–S3、Tables S1–S2 和 Figure S1 |
 | Figure S1 | 独立森林图 PNG，宽 3000 px |
-| Supplemental Data | 八个 ZIP，含逐条件 CSV、准备记录、二值评分掩码及诊断 JSON |
-| 投稿表单说明 | 一页作者草稿，供填写系统字段 |
+| Supplemental Data | 八个 ZIP 和附件索引，含逐条件 CSV、准备记录、二值评分掩码及诊断 JSON |
+| 投稿信 | 一页英文正式投稿信，落款 2026 年 11 月 30 日 |
 
 [作者须知](https://peerj.com/journals/computer-science/author-instructions/) · [初投清单](https://d2pdyyx74uypu5.cloudfront.net/docs/Pre-Submission-Checklist-Computer-Science.pdf) · [PeerJ LaTeX 模板](https://www.overleaf.com/latex/templates/latex-template-for-peerj-journal-submissions/ptdwfrqxqzbn)
 

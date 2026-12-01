@@ -7,31 +7,25 @@
 \pagestyle{empty}
 
 \begin{document}
-{\Large\bfseries Submission note for \textit{PeerJ Computer Science}\par}
+{\Large\bfseries Cover letter\par}
 \medskip
-\textit{Author-review draft for the submission form.}
-
-\medskip
-\textbf{Article type.} Research Article
-
-\textbf{Manuscript.} Evaluating AI Image Inpainting on Museum Paintings: Why Non-Diffusion Models Win and How Testing Choices Shift Scores
-
-\textbf{Authors.} Wei Meng, Wei Xiong, and Zhanhao Liang.
+30 November 2026
 
 Dear Editors,
 
-Please consider our manuscript for publication in \textit{PeerJ Computer Science}. We examine how three implementation and evaluation choices affect reported results for off-the-shelf image inpainting on digitized paintings: mask downsampling to the latent grid, hole prefilling when denoising begins from an encoded image, and the denominator used to account for outputs withheld by a safety checker.
+On behalf of my coauthors, I submit our manuscript, \emph{Evaluating AI Image Inpainting on Museum Paintings: Why Non-Diffusion Models Win and How Testing Choices Shift Scores}, for consideration as a Research Article in \textit{PeerJ Computer Science}.
 
-We compare four fixed models on 120 open-access paintings from the Cleveland Museum of Art and the Art Institute of Chicago, spanning four medium-and-support groups and six procedural damage conditions. LaMa and MAT produced lower pixel error than the two tested diffusion models in both collections, across all four medium-and-support groups and the six synthetic damage conditions. The testing choices changed error and output availability. The better settings narrowed the gap for Stable Diffusion XL, and its error remained higher than that of the tested non-diffusion models. The study contributes a reproducible benchmark and practical reporting guidance for researchers who evaluate image restoration systems on digitized cultural collections.
+We evaluated four off-the-shelf image-inpainting models on 120 open-access paintings from the Cleveland Museum of Art and the Art Institute of Chicago. Across both collections, four medium-and-support groups, and six small synthetic damage conditions, LaMa and MAT had lower pixel error than the two tested diffusion models.
 
-All authors approved the manuscript and agree to its submission to \textit{PeerJ Computer Science}.
+Mask alignment, hole-fill color, and the accounting of outputs blocked by a safety checker affected measured errors or which images could be scored. Better settings for Stable Diffusion XL narrowed its gap to LaMa. The tested non-diffusion models still performed better.
 
-\textbf{Author checks before submission.} Confirm the manuscript's publication and review status, disclose any related preprint or earlier version, and verify that reviewers can access the supporting data and code. For the AI-use declaration in the Acknowledgments, identify the author responsible for verifying the GPT-6 translation.
+Our paper provides a reproducible benchmark and practical guidance for reporting evaluation settings on digitized cultural collections. The code is publicly archived, and the supplement provides scores for individual test conditions.
+
+All authors have approved the manuscript and agree to its submission to \textit{PeerJ Computer Science}.
 
 Sincerely,
 
 Wei Xiong, corresponding author\\
 Guilin Institute of Information Technology\\
-xiongwei@guit.edu.cn\\
-\textit{[Submission date]}
+xiongwei@guit.edu.cn
 \end{document}

@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-*PeerJ Computer Science* 已采用作者选定新题目的 v6 投稿稿。Gemini 重写、Claude 审查润色后，Codex 已核对数值和引文、收紧证据适用范围并重编投稿包。保留 PR #65 作为基线。新版中英文材料已备，v6 投稿包待 Claude 复核。[v6 核对](paper/peerj-cs/V6_VERIFICATION.md) · [投稿交接](paper/SUBMISSION_PEERJ_CS.md)
+*PeerJ Computer Science* v6 正文已由 Claude 在 PR #71 审查通过。正式中英文投稿信已落款 2026-11-30。最终英文 ZIP 仅含投稿附件，三份中文审阅材料独立交付。[投稿交接](paper/SUBMISSION_PEERJ_CS.md) · [v6 核对](paper/peerj-cs/V6_VERIFICATION.md)
 
 ## 待办
 
@@ -137,6 +137,11 @@
 ---
 
 ## 工作记录
+
+### 2026-11-30 · Codex · 正式投稿信与最终投稿包
+- 按作者要求完成正式投稿信，落款 2026-11-30。中英文信均已去掉内部提醒和占位文字。
+- 核对了作者所引几何及可达性验证段落。PR #71 的中英文正文均无该段，稿内实际 AI 使用披露沿用已审版。
+- 单独交付三份中文 PDF。服务器最终包为 paper/peerj-cs-submission/PeerJ-CS-submission-20261130.zip，含正文、投稿信、补充文章、LaTeX 源码、独立图表和数据附件。
 
 ### 2026-11-30 · Codex · 核验 v6 并重编投稿包与中文审阅稿
 - 同步 PR #69 与 #70，核对保留数字和 57 条参考文献。明确安全重放子样本的比较口径、1024 像素对照的参照设置和复验范围。

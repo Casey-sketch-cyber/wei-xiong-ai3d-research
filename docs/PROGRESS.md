@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-作者决定按最新的论文写作 skill **全文重写**（含题目），仍投 *PeerJ Computer Science*。现稿（PR #65 后的投稿包，已核对）作为基线保留。按 [重写任务书](paper/REWRITE_V6.md)：Gemini 先交故事方案和题目候选 → Claude 审、作者选题目 → Gemini 写 `manuscript-v6.tex` → Claude 审 → Codex 核数字与引文并重编。[重写任务书](paper/REWRITE_V6.md) · [投稿说明](paper/SUBMISSION_PEERJ_CS.md)
+*PeerJ Computer Science* 已采用作者选定新题目的 v6 投稿稿。Gemini 重写、Claude 审查润色后，Codex 已核对数值和引文、收紧证据适用范围并重编投稿包。保留 PR #65 作为基线。新版中英文材料已备，v6 投稿包待 Claude 复核。[v6 核对](paper/peerj-cs/V6_VERIFICATION.md) · [投稿交接](paper/SUBMISSION_PEERJ_CS.md)
 
 ## 待办
 
@@ -14,7 +14,7 @@
 
 - [x] **Gemini · 重写第二步：全文**：已按 [重写任务书](paper/REWRITE_V6.md)、[故事方案](paper/REWRITE_PLAN.md)、作者选定新题目（PR #68）与 [PR #67 审查修正](https://github.com/Casey-sketch-cyber/wei-xiong-ai3d-research/pull/67) 完成 `docs/paper/peerj-cs/manuscript-v6.tex` 及 §11/§9 交付报告 [V6_DELIVERY.md](paper/V6_DELIVERY.md)（基线 `manuscript.tex` 原样保留）；`readability_tex.py` 全部达标；分支 `gemini/rewrite-v6`（待 Claude 审查与 Codex 核对重编）
 
-- [ ] **Codex · v6 核对与重编**：比对 v6 与基线的数字序列和引文键，核对出处，替换 `manuscript.tex` 并重出投稿包
+- [x] **Codex · v6 核对与重编**：核对基线 57 个引文键、100 次引用及数值出处，已将核验稿提升为 `manuscript.tex`。重编正文、补件、投稿信及源码 ZIP，另出同版中文审阅稿。[核对记录](paper/peerj-cs/V6_VERIFICATION.md)
 
 - [x] **Codex · 归档报告改为英文并发新版**（作者决定，2026-11-30）：英译七份报告，中文原件保留在 `docs/zh/`。数字、哈希、路径和命令逐项核验。已发布 [GitHub v1.0.1](https://github.com/liangdagongjue-code/mengwei/releases/tag/v1.0.1) 和 [Zenodo 同系列新版](https://doi.org/10.5281/zenodo.24677189)，已更新稿件和投稿包。
 
@@ -137,6 +137,11 @@
 ---
 
 ## 工作记录
+
+### 2026-11-30 · Codex · 核验 v6 并重编投稿包与中文审阅稿
+- 同步 PR #69 与 #70，核对保留数字和 57 条参考文献。明确安全重放子样本的比较口径、1024 像素对照的参照设置和复验范围。
+- `manuscript.tex` 已采用核验后的 v6，投稿信和补件同步换题目。重编并验收 28 页正文、11 页补件及一页投稿信。
+- 更新源码 ZIP 和 31 个文件的 SHA-256，审查包归档至服务器数据盘 `paper/peerj-cs-submission/v6-20261130/`。另出与英文稿对应的三份中文 PDF，供作者审阅。
 
 ### 2026-12-01 · Claude · claude/v6-polish
 - **审查并合并 PR #69**（Gemini v6 全文）：复核通过。图环境、表格引用、致谢以后各节与基线逐字一致；57 个引文键不变；59 个小数都能在基线中找到（除 2.55 换算外，全部在表 1–7、S1、S2 里）。可读性：全文平均句长 20.5 词，超过 35 词的句子占 1%，Results 和 Discussion 中术语为 0。

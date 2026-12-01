@@ -1,6 +1,6 @@
 # PeerJ Computer Science LaTeX 投稿版
 
-正文排版以 Gemini 的 v5（`6a34c78`）及已核对的 56 条参考文献为据。审稿稿采用 12 pt Times、US Letter、1 英寸边距、左对齐和连续行号。引文按作者—年份显示。适用投稿要求与作者待确认项见[投稿交接](../SUBMISSION_PEERJ_CS.md)。
+正文排版采用 Claude 审查后的 Gemini v6（`e6bcd2e`）及已核对的 57 条参考文献。见 [v6 核对](V6_VERIFICATION.md)。审稿稿采用 12 pt Times、US Letter、1 英寸边距、左对齐和连续行号。引文按作者—年份显示。适用投稿要求与作者待确认项见[投稿交接](../SUBMISSION_PEERJ_CS.md)。
 
 ## 编译
 
@@ -29,6 +29,6 @@ pdflatex -interaction=nonstopmode -halt-on-error cover-letter.tex
 | Fig6.png | `figure-5-condition-mae.pdf` |
 | FigS1.png | `figure-S1-forest.pdf`，同图嵌入补充文章 |
 
-图号随正文首次引用。独立 PNG 从对应矢量 PDF 按 3000 px 宽渲染。审查包放在服务器数据盘的 `paper/peerj-cs-submission/english-reports-20261130/`，清单覆盖正文、补充文章、源码 ZIP、六张正文图、独立 Figure S1、可编辑表和效应 CSV。独立复现代码采用 MIT，当前归档快照为 `7d64eb8`。补充文章链接七份英文报告，中文原件在归档的 `docs/zh/`。审查包另含八个机器可读补件、SHA-256 索引及 MIT 软件 1.0.1 的归档快照。[复现仓库](https://github.com/liangdagongjue-code/mengwei/tree/7d64eb84bbd5aa23f3e25e9c82ecc6b641566aa1) · [版本 DOI](https://doi.org/10.5281/zenodo.24677189)
+图号随正文首次引用。独立 PNG 从对应矢量 PDF 按 3000 px 宽渲染。审查包放在服务器数据盘的 `paper/peerj-cs-submission/v6-20261130/`，清单覆盖正文、补充文章、源码 ZIP、六张正文图、独立 Figure S1、可编辑表和效应 CSV。独立复现代码采用 MIT，当前归档快照为 `7d64eb8`。补充文章链接七份英文报告，中文原件在归档的 `docs/zh/`。审查包另含八个机器可读补件、SHA-256 索引及 MIT 软件 1.0.1 的归档快照。[复现仓库](https://github.com/liangdagongjue-code/mengwei/tree/7d64eb84bbd5aa23f3e25e9c82ecc6b641566aa1) · [版本 DOI](https://doi.org/10.5281/zenodo.24677189)
 
 正文可读性修订中移出的数值按原段、比较组和表格出处列在[逐项核对附表](READABILITY_AUDIT.md)。运行 `python3 docs/paper/peerj-cs/tables/emphasis_check.py` 可复验表格加粗规则并列出各格。

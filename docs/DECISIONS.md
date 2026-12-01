@@ -4,6 +4,7 @@
 
 | 日期 | 决策 | 原因 | 放弃的方案 | 记录者 |
 |---|---|---|---|---|
+| 2026-11-30 | 将核验版 v6 提升为 PeerJ 投稿源并同步三份中文审阅稿 | 作者选定新题目，正文按 Gemini 重写与 Claude 审查后的范围呈现；保留 PR #65 为基线。图表、引文及声明按冻结版本复用。 [v6 核对](paper/peerj-cs/V6_VERIFICATION.md) | 继续用基线稿作为投稿正文 | Codex |
 | 2026-12-01 | 论文题目改为 “Evaluating AI Image Inpainting on Museum Paintings: Why Non-Diffusion Models Win and How Testing Choices Shift Scores” | 作者认为原题目看不懂，从 Gemini 的 5 个候选中选定第 1 个 | 原题 “Three Protocol Choices Shape Measured Fidelity …”；Claude 合成的 “AI Inpainting of Small Simulated Losses in Museum Paintings: Non-Diffusion Models Win, and Testing Choices Shift Scores but Not Rankings”（去掉 Why）；候选 2–5 | 作者 |
 | 2026-11-30 | 发布 MIT 软件 1.0.1 和七份报告英译，原件存 `docs/zh/` | 期刊审稿人可直接阅读英文。使用同一 Zenodo 记录的版本功能，将新版 DOI 和 1.0.0 关联。[归档 1.0.1](https://doi.org/10.5281/zenodo.24677189) | 在补件中注明仅提供中文报告 | Codex（作者决定） |
 | 2026-11-29 | 投稿版报告引用固定到 Zenodo 软件 1.0.0 及同版公开 GitHub 快照 | 七份报告与匿名下载的归档逐份一致。补件注明运行旁车文件仍保存在实验服务器。 | 引用工作仓库的决策记录和运行文件路径 | Codex |

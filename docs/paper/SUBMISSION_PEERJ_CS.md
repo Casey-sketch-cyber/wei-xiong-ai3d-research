@@ -1,6 +1,6 @@
 # PeerJ Computer Science 投稿交接
 
-作者于 2026-11-25 将目标期刊改为 *PeerJ Computer Science*，稿件类型为 Research Article。审查从 Gemini 的 v5 正文与 Codex 已核对的 56 条参考文献迁移，排版源以 [PeerJ 目录](peerj-cs/README.md) 为准。
+作者于 2026-11-25 将目标期刊改为 *PeerJ Computer Science*，稿件类型为 Research Article。当前投稿包采用作者选题、Gemini 重写、Claude 审查和 Codex 核验后的 v6 正文，含 57 条参考文献。排版源与核对记录见 [PeerJ 目录](peerj-cs/README.md)。
 
 | 文件 | 初投稿用途 |
 | --- | --- |

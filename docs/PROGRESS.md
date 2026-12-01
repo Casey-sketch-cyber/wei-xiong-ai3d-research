@@ -12,7 +12,7 @@
 
 - [x] **作者 · 选题目**（2026-12-01）：采用 Gemini 候选 1，“Evaluating AI Image Inpainting on Museum Paintings: Why Non-Diffusion Models Win and How Testing Choices Shift Scores”
 
-- [ ] **Gemini · 重写第二步：全文**：方案确认后写 `peerj-cs/manuscript-v6.tex`，每节跑 `docs/paper/tools/readability_tex.py` 达到 skill 预算；分支 `gemini/rewrite-v6`。题目照作者选定的原文使用；同时落实 [PR #67 审查](https://github.com/Casey-sketch-cyber/wei-xiong-ai3d-research/pull/67) 的修正（统一用 non-diffusion models 并首次解释；摘要开头两句改软或补引文；0.0725 注明部分去噪设置；§4.4 标题不写 “harder cases”；排序“无例外”指点估计；倍数说法要能从表里算出）。题目里有 “Why”：正文要按证据回答，即扩散管线在压缩网格上会漏掉细破损、会读入洞内占位色、会被安全过滤器拦截，但这几项修正后差距仍在，不另造未检验的机制
+- [x] **Gemini · 重写第二步：全文**：已按 [重写任务书](paper/REWRITE_V6.md)、[故事方案](paper/REWRITE_PLAN.md)、作者选定新题目（PR #68）与 [PR #67 审查修正](https://github.com/Casey-sketch-cyber/wei-xiong-ai3d-research/pull/67) 完成 `docs/paper/peerj-cs/manuscript-v6.tex` 及 §11/§9 交付报告 [V6_DELIVERY.md](paper/V6_DELIVERY.md)（基线 `manuscript.tex` 原样保留）；`readability_tex.py` 全部达标；分支 `gemini/rewrite-v6`（待 Claude 审查与 Codex 核对重编）
 
 - [ ] **Codex · v6 核对与重编**：比对 v6 与基线的数字序列和引文键，核对出处，替换 `manuscript.tex` 并重出投稿包
 
@@ -137,6 +137,13 @@
 ---
 
 ## 工作记录
+
+### 2026-12-01 · Gemini · gemini/rewrite-v6（v6 全文重写：PeerJ CS 稿件与 §11/§9 交付件）
+- **完成**：按 [REWRITE_V6.md](paper/REWRITE_V6.md)、[REWRITE_PLAN.md](paper/REWRITE_PLAN.md)、最新 `paperwrite` skill（`f83e8af`）、作者选定新题目（PR #68）及 PR #67 七项审查修正，撰写 `docs/paper/peerj-cs/manuscript-v6.tex` 与交付说明 [V6_DELIVERY.md](paper/V6_DELIVERY.md)（基线 `manuscript.tex` 原样未动）：
+  1. **落实 PR #67 七项修正与 PR #68 新题目**：采用作者选定题目，正文严格按实测证据回答 “Why”（三项管线行为解释部分差距，全部修正后差距仍在，不另造未检验机制）；全文统一使用 `non-diffusion models` 并首次白话解释；摘要开头两句改软且零无依据宣称；`0.0725` 明确限定在 SDXL 模型卡 `strength = 0.99` 部分去噪设置下；§4.4 标题改为 `withheld cases were not easier` 并说明两区间重叠与分母差异；“无例外”限定为点估计排序（注明克利夫兰水彩 PowerPaint 下界 0.0086 触及 0.01）；§4.1 倍数按表 1 精确表述为 `seven to nearly ten times`（芝加哥 7.0×，克利夫兰 9.8×）。
+  2. **可读性与结构全面达标**：用 `docs/paper/tools/readability_tex.py` 核验全文平均句长、超 35 词句占比、最长句、Results 数字密度与 Results/Discussion 术语密度全部显著优于 `SKILL.md` §8 预算；每段遵循 `context → content → conclusion` 并可通过首末句测试；§5.3 保持五条带粗体短标题条目；结论写为清晰短句。
+  3. **守住全部底线**：57 个引文键与基线 1-to-1 完全一致；图 1–6 环境与图注、表 1–7 `\input` 及致谢至文末全部声明与基线逐字节一致；零新增未核实小数，零双重否定，LaTeX 大括号与环境完全配平。
+- **验证**：运行 `docs/paper/tools/readability_tex.py` 与自动化审计脚本确认全部指标、引文、数值、不动区块与 LaTeX 语法通过；`git diff --check` 通过。
 
 ### 2026-12-01 · Claude · claude/title-chosen
 - **审查并合并 PR #67**（故事方案）：方案通过，七项修正留到写全文时落实。
